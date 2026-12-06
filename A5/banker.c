@@ -185,9 +185,12 @@ static int read_ints(int *out) {
 }
 
 static int load_maximum(void) {
-    FILE *f = fopen(INPUT_FILE, "r");
+    /* try the expected name first, then the other spellings */
+    const char *names[] = { INPUT_FILE, "sample_in_banker.txt", "sample_in_banker" };
+    FILE *f = NULL;
+    for (int k = 0; k < 3 && !f; k++) f = fopen(names[k], "r");
     if (!f) {
-        printf("Cannot open %s\n", INPUT_FILE);
+        printf("Cannot open %s (also tried sample_in_banker.txt and sample_in_banker)\n", INPUT_FILE);
         return 0;
     }
     char line[512];
@@ -271,4 +274,4 @@ int main(int argc, char *argv[]) {
         }
     }
     return 0;
-} 
+}
