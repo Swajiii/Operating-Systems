@@ -197,6 +197,8 @@ static int load_maximum(void) {
     while (fgets(line, sizeof line, f) && n < MAX_N) {
         char *p = line;
         int j = 0, v, used;
+        for (char *q = line; *q; q++)         /* accept "6,4,7,3" as well as "6 4 7 3" */
+            if (*q == ',') *q = ' ';
         while (j < m && sscanf(p, "%d%n", &v, &used) == 1) {
             maximum[n][j++] = v;
             p += used;
