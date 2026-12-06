@@ -26,7 +26,7 @@ static int seq[MAX_N];
 static int turn = 0;
 
 static void print_vec(const int *v) {
-    for (int j = 0; j < m; j++) printf("%d ", v[j]);
+    for (int j = 0; j < m; j++) printf(j ? " %d" : "%d", v[j]);
     printf("\n");
 }
 
@@ -128,9 +128,9 @@ static void *customer(void *arg) {
     while (turn != pos) pthread_cond_wait(&turn_cv, &lock);
 
     printf("--> Customer/Thread %d\n", c);
-    printf("    Allocated resources: "); print_vec(allocation[c]);
+    printf("    Allocated resources:  "); print_vec(allocation[c]);
     printf("    Needed: ");              print_vec(need[c]);
-    printf("    Available: ");           print_vec(available);
+    printf("    Available:  ");          print_vec(available);
 
     /* request the rest of what the customer needs (safe by construction) */
     for (int j = 0; j < m; j++) {
@@ -146,7 +146,7 @@ static void *customer(void *arg) {
         need[c][j] = maximum[c][j];
         allocation[c][j] = 0;
     }
-    printf("    New Available: "); print_vec(available);
+    printf("    New Available:  "); print_vec(available);
 
     turn++;
     pthread_cond_broadcast(&turn_cv);
@@ -160,7 +160,7 @@ static void run_threads(void) {
         return;
     }
     printf("Safe Sequence is: ");
-    for (int i = 0; i < n; i++) printf("%d ", seq[i]);
+    for (int i = 0; i < n; i++) printf(i ? " %d" : "%d", seq[i]);
     printf("\n");
 
     pthread_t tid[MAX_N];
